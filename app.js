@@ -6,15 +6,15 @@
 
   /* ---------- i18n (Arabic is the source text in the HTML) ---------- */
   const FR = {
-    brand: "El Djawhara Boudoukha", nav1: "Destinations", nav2: "Offres", nav_visa: "Visas", nav3: "Pourquoi nous", nav4: "Avis clients", nav5: "FAQ", nav6: "Contact", bookNow: "Réserver",
+    brand: "El Djawhara Boudoukha", nav1: "Destinations", nav2: "Offres", pb_t: "Le prix de chaque voyage dépend de la saison et du nombre de personnes", pb_p: "Contactez-nous maintenant : un conseiller vous donne votre meilleur prix en quelques minutes, sans engagement.", pb_call: "Appelez-nous", pb_wa: "Écrivez sur WhatsApp", nav_visa: "Visas", nav3: "Pourquoi nous", nav4: "Avis clients", nav5: "FAQ", nav6: "Contact", bookNow: "Réserver",
     heroEyebrow: "Agence de voyages agréée", heroT1: "Voyagez avec élégance,", heroT2: "vivez le voyage dont vous rêviez",
     heroLead: "De la Omra et du Hajj à Istanbul, Dubaï et Paris — nous concevons des voyages complets avec le plus haut niveau de confort et de sécurité, à des prix compétitifs.",
-    heroCta1: "Découvrir les offres", heroCta2: "Obtenir une offre sur mesure", b1: "Assistance 24h/24", b2: "Prix transparents", b3: "Réservation sûre et rapide",
+    heroCta1: "Découvrir les offres", heroCta2: "Obtenir une offre sur mesure", b1: "Assistance 24h/24", b2: "Conseil et prix personnalisé gratuits", b3: "Réservation sûre et rapide",
     fc1a: "Omra VIP", fc1b: "Hôtel proche du Haram", fc2a: "Istanbul · Dubaï · Paris", fc2b: "Vols directs", fc3b: "Satisfaction clients",
     s1: "Années d'expérience", s2: "Voyageurs satisfaits", s3: "Destinations dans le monde", s4: "Taux de satisfaction",
     d_eyebrow: "Nos destinations", d_t1: "Choisissez votre destination", d_t2: "préférée", d_lead: "Des lieux saints aux capitales du monde et au Sahara algérien — une destination pour chaque voyageur.",
     t_all: "Toutes", t_rel: "Hajj & Omra", t_int: "International", t_dom: "Algérie",
-    o_eyebrow: "Offres exclusives", o_t1: "Forfaits voyage", o_t2: "tout compris", o_lead: "Tout en un seul forfait : vol, hôtel, transferts et accompagnement. Réservez avant épuisement des places.",
+    o_eyebrow: "Offres exclusives", o_t1: "Forfaits voyage", o_t2: "tout compris", o_lead: "Tout en un seul forfait : vol, hôtel, transferts et accompagnement. Contactez-nous pour connaître votre prix personnalisé avant épuisement des places.",
     v_eyebrow: "Services de visas", v_t1: "Nous nous occupons de votre visa", v_t2: "de A à Z",
     v_lead: "Visa à l'arrivée, e-Visa ou Schengen : nous préparons et suivons votre dossier étape par étape pour voyager l'esprit tranquille.",
     v1c: "À l'arrivée", v1t: "Visa à l'arrivée", v1p: "Nous vous indiquons les destinations qui l'autorisent et préparons documents et frais pour un passage fluide à l'immigration.",
@@ -41,15 +41,15 @@
     c_eyebrow: "Réservez maintenant", c_t1: "Commencez votre voyage", c_t2: "aujourd'hui", c_lead: "Envoyez votre demande et un conseiller vous contactera sous quelques heures avec une offre détaillée adaptée à votre budget.",
     c_phone: "Téléphone", c_mail: "E-mail", c_addr: "Adresse", c_hours: "Horaires", ft1: "Demande de réservation", ft2: "Message / Question",
     l_name: "Nom complet *", l_phone: "Téléphone *", l_phone2: "Téléphone", l_email: "E-mail", l_offer: "Offre / Destination", l_custom: "Voyage sur mesure",
-    l_adults: "Nombre d'adultes", l_kids: "Enfants (2–11 ans)", l_date: "Date de départ souhaitée", l_msg: "Remarques", l_msg2: "Votre message *", est: "Coût estimatif",
+    l_adults: "Nombre d'adultes", l_kids: "Enfants (2–11 ans)", l_date: "Date de départ souhaitée", l_msg: "Remarques", l_msg2: "Votre message *",
     send_booking: "Envoyer la demande", send_msg: "Envoyer le message",
     foot_about: "Nous créons des souvenirs inoubliables grâce à des voyages conçus avec soin, de l'Algérie au monde entier.", foot1: "Liens rapides", foot2: "Nos services",
     sv1: "Omra et Hajj", sv2: "Billets d'avion", sv3: "Réservation d'hôtels", sv4: "Visas et assurances",
     copy: "El Djawhara Boudoukha Voyage Tourisme. Tous droits réservés.", adminLink: "Espace admin"
   };
   const UI = {
-    ar: { from: "ابتداءً من", day: "يوم", days: "أيام", book: "احجز الآن", cur: "دج", left: "تبقى {n} يوم للانطلاق", soon: "ينطلق قريبًا", ask: "على الطلب", discover: "اكتشف", offDiscount: "خصم", noOffers: "لا توجد عروض حالياً، تواصل معنا لعرض مخصص.", noDest: "لا توجد وجهات في هذا التصنيف.", loadErr: "تعذّر تحميل البيانات. حاول مرة أخرى لاحقًا.", sending: "جارٍ الإرسال…", okBooking: "✓ تم استلام طلبك! سنتواصل معك قريبًا.", okMsg: "✓ تم إرسال رسالتك. شكرًا لتواصلك!", errReq: "يرجى تعبئة الحقول المطلوبة.", errPhone: "رقم الهاتف غير صالح.", errEmail: "البريد الإلكتروني غير صالح.", errSend: "حدث خطأ أثناء الإرسال. حاول مجددًا أو راسلنا عبر واتساب.", wait: "يرجى الانتظار قليلاً قبل إرسال طلب جديد.", cats: { religious: "حج وعمرة", international: "دولية", domestic: "الجزائر" }, waHello: "مرحبًا، أودّ الاستفسار عن رحلاتكم.", pick: "أرغب في معلومات عن الوجهة: ", askVisa: "أرغب في الاستفسار عن خدمة: ", adults: "بالغين", kids: "أطفال" },
-    fr: { from: "À partir de", day: "jour", days: "jours", book: "Réserver", cur: "DA", left: "Départ dans {n} jours", soon: "Départ imminent", ask: "Sur demande", discover: "Découvrir", offDiscount: "Remise", noOffers: "Aucune offre pour le moment, contactez-nous pour une offre sur mesure.", noDest: "Aucune destination dans cette catégorie.", loadErr: "Impossible de charger les données. Réessayez plus tard.", sending: "Envoi en cours…", okBooking: "✓ Demande reçue ! Nous vous contacterons très vite.", okMsg: "✓ Message envoyé. Merci de nous avoir contactés !", errReq: "Veuillez remplir les champs obligatoires.", errPhone: "Numéro de téléphone invalide.", errEmail: "Adresse e-mail invalide.", errSend: "Erreur lors de l'envoi. Réessayez ou écrivez-nous sur WhatsApp.", wait: "Veuillez patienter avant d'envoyer une nouvelle demande.", cats: { religious: "Hajj & Omra", international: "International", domestic: "Algérie" }, waHello: "Bonjour, je souhaite des informations sur vos voyages.", pick: "Je souhaite des informations sur la destination : ", askVisa: "Je souhaite me renseigner sur le service : ", adults: "adultes", kids: "enfants" }
+    ar: { from: "ابتداءً من", priceAsk: "اعرف السعر", priceOnReq: "السعر عند الاتصال", priceHint: "اتصل بنا واحصل على أفضل سعر لك", askPrice: "اطلب السعر", waPrice: "مرحبًا، أودّ معرفة سعر: ", special: "عرض خاص", day: "يوم", days: "أيام", book: "احجز الآن", cur: "دج", left: "تبقى {n} يوم للانطلاق", soon: "ينطلق قريبًا", ask: "على الطلب", discover: "اكتشف", offDiscount: "خصم", noOffers: "لا توجد عروض حالياً، تواصل معنا لعرض مخصص.", noDest: "لا توجد وجهات في هذا التصنيف.", loadErr: "تعذّر تحميل البيانات. حاول مرة أخرى لاحقًا.", sending: "جارٍ الإرسال…", okBooking: "✓ تم استلام طلبك! سنتواصل معك قريبًا لتزويدك بسعرك الخاص.", okMsg: "✓ تم إرسال رسالتك. شكرًا لتواصلك!", errReq: "يرجى تعبئة الحقول المطلوبة.", errPhone: "رقم الهاتف غير صالح.", errEmail: "البريد الإلكتروني غير صالح.", errSend: "حدث خطأ أثناء الإرسال. حاول مجددًا أو راسلنا عبر واتساب.", wait: "يرجى الانتظار قليلاً قبل إرسال طلب جديد.", cats: { religious: "حج وعمرة", international: "دولية", domestic: "الجزائر" }, waHello: "مرحبًا، أودّ الاستفسار عن رحلاتكم.", pick: "أرغب في معرفة سعر الرحلة إلى: ", askVisa: "أرغب في الاستفسار عن خدمة: ", adults: "بالغين", kids: "أطفال" },
+    fr: { from: "À partir de", priceAsk: "Demander le prix", priceOnReq: "Prix sur demande", priceHint: "Appelez-nous pour obtenir votre meilleur prix", askPrice: "Demander le prix", waPrice: "Bonjour, je souhaite connaître le prix de : ", special: "Offre spéciale", day: "jour", days: "jours", book: "Réserver", cur: "DA", left: "Départ dans {n} jours", soon: "Départ imminent", ask: "Sur demande", discover: "Découvrir", offDiscount: "Remise", noOffers: "Aucune offre pour le moment, contactez-nous pour une offre sur mesure.", noDest: "Aucune destination dans cette catégorie.", loadErr: "Impossible de charger les données. Réessayez plus tard.", sending: "Envoi en cours…", okBooking: "✓ Demande reçue ! Nous vous contacterons très vite avec votre prix personnalisé.", okMsg: "✓ Message envoyé. Merci de nous avoir contactés !", errReq: "Veuillez remplir les champs obligatoires.", errPhone: "Numéro de téléphone invalide.", errEmail: "Adresse e-mail invalide.", errSend: "Erreur lors de l'envoi. Réessayez ou écrivez-nous sur WhatsApp.", wait: "Veuillez patienter avant d'envoyer une nouvelle demande.", cats: { religious: "Hajj & Omra", international: "International", domestic: "Algérie" }, waHello: "Bonjour, je souhaite des informations sur vos voyages.", pick: "Je souhaite connaître le prix du voyage vers : ", askVisa: "Je souhaite me renseigner sur le service : ", adults: "adultes", kids: "enfants" }
   };
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
   let lang = store.get("lang") === "fr" ? "fr" : "ar";
@@ -71,6 +71,7 @@
     });
     $("#cAddr").textContent = lang === "ar" ? C.ADDRESS_AR : C.ADDRESS_FR;
     $("#cHours").textContent = lang === "ar" ? C.HOURS_AR : C.HOURS_FR;
+    $("#pbWa").href = `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(t().waHello)}`;
     $("#waBtn").href = `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(t().waHello)}`;
     renderDest(); renderOffers(); renderTests(); fillOfferSelect(); updateEstimate();
   }
@@ -106,7 +107,7 @@
         <span class="tag">${esc(t().cats[d.category] || "")}</span>
         <div class="info"><span class="country">${esc(pick(d, "country"))}</span><h3>${esc(name)}</h3>
         <p>${esc(pick(d, "description"))}</p>
-        <div class="from"><span>${d.price_from ? t().from + " <b>" + money(d.price_from) + "</b>" : t().ask}</span><span>${t().discover} ←</span></div></div>
+        <div class="from"><span class="pr">${t().priceAsk}</span><span>${t().discover} ←</span></div></div>
       </article>`;
     }).join("");
     if (lang === "fr") $$(".dest .from span:last-child", g).forEach((s) => (s.textContent = t().discover + " →"));
@@ -123,14 +124,12 @@
     g.innerHTML = offers.map((o) => {
       const inc = (lang === "ar" ? o.includes_ar : o.includes_fr) || [];
       const dn = o.destinations ? pick(o.destinations, "name") : "";
-      const off = o.old_price && o.old_price > o.price ? Math.round((1 - o.price / o.old_price) * 100) : 0;
       return `<article class="offer reveal in">
-        <div class="top"><span class="chip">${esc(dn)}</span>${off ? `<span class="chip gold">${t().offDiscount} ${off}%</span>` : ""}</div>
+        <div class="top"><span class="chip">${esc(dn)}</span>${o.is_deal ? `<span class="chip gold">${t().special}</span>` : ""}</div>
         <h3>${esc(pick(o, "title"))}</h3>
         <div class="countdown">⏱ ${o.duration_days} ${o.duration_days > 10 ? t().day : t().days} · ${esc(daysLeft(o.departure_date))}</div>
         <ul>${inc.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        <div class="price-row"><div class="price">${o.old_price ? `<s>${money(o.old_price)}</s>` : `<small>${t().from}</small>`}<b>${money(o.price)}</b></div>
-        <button class="btn btn-gold btn-sm" data-offer="${esc(o.id)}">${t().book}</button></div>
+        <div class="price-row"><div class="price"><b>${t().priceOnReq}</b><small>${t().priceHint}</small></div><div class="acts"><button class="btn btn-gold btn-sm" data-offer="${esc(o.id)}">${t().askPrice}</button><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(t().waPrice + pick(o, "title"))}">WhatsApp</a></div></div>
       </article>`;
     }).join("");
   }
@@ -141,23 +140,16 @@
   function fillOfferSelect() {
     const s = $("#b_offer"), cur = s.value;
     s.innerHTML = `<option value="">${FR.l_custom && lang === "fr" ? FR.l_custom : "رحلة مخصصة"}</option>` +
-      offers.map((o) => `<option value="${esc(o.id)}">${esc(pick(o, "title"))} — ${money(o.price)}</option>`).join("");
+      offers.map((o) => `<option value="${esc(o.id)}">${esc(pick(o, "title"))}</option>`).join("");
     s.value = cur;
   }
-  function updateEstimate() {
-    const o = offers.find((x) => x.id === $("#b_offer").value);
-    const box = $("#estimate");
-    if (!o) { box.hidden = true; return; }
-    const a = Math.max(1, +$("#b_adults").value || 1), k = Math.max(0, +$("#b_kids").value || 0);
-    $("#estVal").textContent = money(Math.round(o.price * (a + k * 0.5)));
-    box.hidden = false;
-  }
+  function updateEstimate() {}
 
   async function load() {
     try {
       const [d, o, r] = await Promise.all([
-        api("/destinations?select=*&order=sort_order.asc"),
-        api("/offers?select=*,destinations(name_ar,name_fr)&active=eq.true&order=departure_date.asc.nullslast"),
+        api("/destinations?select=id,slug,name_ar,name_fr,country_ar,country_fr,description_ar,description_fr,category,image_url,sort_order&order=sort_order.asc"),
+        api("/offers?select=id,title_ar,title_fr,duration_days,includes_ar,includes_fr,departure_date,is_deal,destinations(name_ar,name_fr)&active=eq.true&order=departure_date.asc.nullslast"),
         api("/testimonials?select=*&approved=eq.true&order=created_at.desc&limit=12")
       ]);
       dests = d; offers = o; tests = r;
@@ -250,6 +242,7 @@
 
   /* ---------- Static bits ---------- */
   const ph = $("#cPhone"); ph.href = "tel:" + C.PHONE.replace(/\s/g, ""); $("b", ph).textContent = C.PHONE;
+  $("#pbCall").href = "tel:" + C.PHONE.replace(/\s/g, "");
   const ml = $("#cMail"); ml.href = "mailto:" + C.EMAIL; $("b", ml).textContent = C.EMAIL;
   $("#sFb").href = C.FACEBOOK; $("#sIg").href = C.INSTAGRAM; $("#sTk").href = C.TIKTOK;
   $("#yr").textContent = new Date().getFullYear();

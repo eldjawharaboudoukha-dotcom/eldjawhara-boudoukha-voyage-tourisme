@@ -69,7 +69,7 @@ td small{color:var(--muted);display:block}
       <div class="kpi"><b id="k3">0</b><span>رسائل غير مقروءة</span></div>
       <div class="kpi"><b id="k4">0</b><span>عروض نشطة</span></div>
     </div>
-    <div class="tabs" id="tabs"><button class="on" data-t="bookings">الحجوزات</button><button data-t="messages">الرسائل</button><button data-t="offers">العروض</button></div>
+    <div class="tabs" id="tabs"><button class="on" data-t="bookings">الحجوزات</button><button data-t="messages">الرسائل</button><button data-t="offers">العروض</button><button data-t="destinations">الوجهات والصور</button></div>
 
     <section id="p-bookings">
       <div class="tools"><input id="q" placeholder="بحث بالاسم أو الهاتف…"><select id="fs" style="max-width:180px"><option value="">كل الحالات</option><option value="new">جديد</option><option value="contacted">تم الاتصال</option><option value="confirmed">مؤكد</option><option value="cancelled">ملغى</option></select><button class="btn blue sm" id="csv">تصدير CSV</button></div>
@@ -86,13 +86,18 @@ td small{color:var(--muted);display:block}
         <div><label>Titre (français)</label><input name="title_fr" required dir="ltr"></div>
         <div><label>الوجهة</label><select name="destination_id" id="od"></select></div>
         <div><label>المدة (أيام)</label><input name="duration_days" type="number" min="1" required></div>
-        <div><label>السعر (دج)</label><input name="price" type="number" min="0" required></div>
-        <div><label>السعر قبل التخفيض (اختياري)</label><input name="old_price" type="number" min="0"></div>
+        <div><label>السعر الداخلي (دج) — لا يظهر للزوار</label><input name="price" type="number" min="0" required></div>
+        <div><label>السعر قبل التخفيض (اختياري، يفعّل شارة «عرض خاص»)</label><input name="old_price" type="number" min="0"></div>
         <div><label>تاريخ الانطلاق</label><input name="departure_date" type="date"></div><div></div>
         <div><label>المزايا بالعربية (سطر لكل ميزة)</label><textarea name="includes_ar" rows="4"></textarea></div>
         <div><label>Inclus en français (une ligne par élément)</label><textarea name="includes_fr" rows="4" dir="ltr"></textarea></div>
         <div class="full"><button class="btn" type="submit">حفظ العرض</button> <span class="err" id="oerr"></span></div>
       </form>
+    </section>
+
+    <section id="p-destinations" hidden>
+      <p style="color:var(--muted);margin-bottom:1rem">ارفع صورة لكل وجهة (JPG أو PNG أو WebP، حتى 3 ميغابايت، ويفضّل عمودية). السعر هنا للاستعمال الداخلي ولا يظهر للزوار.</p>
+      <div class="card"><table><thead><tr><th>الصورة</th><th>الوجهة</th><th>السعر الداخلي (دج)</th><th>تغيير الصورة</th><th></th></tr></thead><tbody id="td"></tbody></table></div>
     </section>
   </div>
 </div>
@@ -122,7 +127,7 @@ async function refresh() {
     sb.from("bookings").select("*").order("created_at", { ascending: false }),
     sb.from("contact_messages").select("*").order("created_at", { ascending: false }),
     sb.from("offers").select("*, destinations(name_ar)").order("created_at", { ascending: false }),
-    sb.from("destinations").select("id,name_ar").order("sort_order")
+    sb.from("destinations").select("id,slug,name_ar,country_ar,price_from,image_url").order("sort_order")
   ]);
   B = b.data || []; M = m.data || []; O = o.data || []; D = d.data || [];
   $("#od").innerHTML = '<option value="">—</option>' + D.map((x) => `<option value="${esc(x.id)}">${esc(x.name_ar)}</option>`).join("");
@@ -142,6 +147,11 @@ function render() {
   $("#tm").innerHTML = M.length ? M.map((x) => `<tr><td>${fmtD(x.created_at)} ${x.is_read ? "" : '<span class="badge new">جديد</span>'}</td>
     <td><b>${esc(x.full_name)}</b><small dir="ltr">${esc(x.phone || "")}</small><small dir="ltr">${esc(x.email || "")}</small></td><td style="max-width:420px;white-space:pre-wrap">${esc(x.message)}</td>
     <td><button class="btn ghost sm" data-read="${esc(x.id)}">${x.is_read ? "غير مقروء" : "تمت القراءة"}</button> <button class="btn red sm" data-delm="${esc(x.id)}">حذف</button></td></tr>`).join("") : '<tr><td colspan="4" class="empty">لا توجد رسائل.</td></tr>';
+  $("#td").innerHTML = D.map((x) => `<tr><td><img src="${esc(x.image_url || "")}" alt="" style="width:64px;height:80px;object-fit:cover;border-radius:10px;background:#e8efff"></td>
+    <td><b>${esc(x.name_ar)}</b><small>${esc(x.country_ar)}</small></td>
+    <td><input type="number" min="0" data-price="${esc(x.id)}" value="${x.price_from ?? ""}" style="max-width:150px" placeholder="—"></td>
+    <td><input type="file" accept="image/jpeg,image/png,image/webp" data-up="${esc(x.id)}"></td>
+    <td><button class="btn ghost sm" data-reset="${esc(x.id)}">الصورة الافتراضية</button></td></tr>`).join("");
   $("#to").innerHTML = O.length ? O.map((x) => `<tr><td><b>${esc(x.title_ar)}</b><small>${esc(x.destinations?.name_ar || "")}</small></td><td>${x.price.toLocaleString("fr-DZ")} دج</td><td>${x.duration_days}</td><td>${esc(x.departure_date || "—")}</td>
     <td><span class="badge ${x.active ? "" : "off"}">${x.active ? "نشط" : "موقوف"}</span></td>
     <td><button class="btn ghost sm" data-toggle="${esc(x.id)}">${x.active ? "إيقاف" : "تفعيل"}</button> <button class="btn red sm" data-delo="${esc(x.id)}">حذف</button></td></tr>`).join("") : '<tr><td colspan="6" class="empty">لا توجد عروض.</td></tr>';
@@ -154,17 +164,32 @@ document.addEventListener("click", async (e) => {
   else if ((id = g("data-delo")) && confirm("حذف هذا العرض؟")) await sb.from("offers").delete().eq("id", id);
   else if ((id = g("data-read"))) { const m = M.find((x) => x.id === id); await sb.from("contact_messages").update({ is_read: !m.is_read }).eq("id", id); }
   else if ((id = g("data-toggle"))) { const o = O.find((x) => x.id === id); await sb.from("offers").update({ active: !o.active }).eq("id", id); }
+  else if ((id = g("data-reset"))) { const x = D.find((d) => d.id === id); await sb.from("destinations").update({ image_url: x.slug === "nairobi-safari" ? "assets/safari.jpg" : `assets/dest/${x.slug}.svg` }).eq("id", id); }
   else return;
   refresh();
 });
 document.addEventListener("change", async (e) => {
+  const up = e.target.closest("input[data-up]");
+  if (up) {
+    const f = up.files[0]; if (!f) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type) || f.size > 3 * 1024 * 1024) { alert("اختر صورة JPG أو PNG أو WebP لا يتجاوز حجمها 3 ميغابايت."); up.value = ""; return; }
+    const x = D.find((d) => d.id === up.dataset.up), path = `${x.slug}-${Date.now()}.${f.type.split("/")[1].replace("jpeg", "jpg")}`;
+    const r1 = await sb.storage.from("destinations").upload(path, f, { contentType: f.type, upsert: true });
+    if (r1.error) { alert("تعذّر رفع الصورة: " + r1.error.message); return; }
+    const url = sb.storage.from("destinations").getPublicUrl(path).data.publicUrl;
+    const r2 = await sb.from("destinations").update({ image_url: url }).eq("id", x.id);
+    if (r2.error) alert("تعذّر الحفظ: " + r2.error.message);
+    refresh(); return;
+  }
+  const pr = e.target.closest("input[data-price]");
+  if (pr) { await sb.from("destinations").update({ price_from: pr.value === "" ? null : +pr.value }).eq("id", pr.dataset.price); refresh(); return; }
   if (e.target.matches("select.st")) { await sb.from("bookings").update({ status: e.target.value }).eq("id", e.target.dataset.id); refresh(); }
 });
 $("#q").oninput = render; $("#fs").onchange = render;
 $("#tabs").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-  ["bookings", "messages", "offers"].forEach((t) => ($("#p-" + t).hidden = t !== b.dataset.t));
+  ["bookings", "messages", "offers", "destinations"].forEach((t) => ($("#p-" + t).hidden = t !== b.dataset.t));
 };
 $("#csv").onclick = () => {
   const cell = (v) => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };

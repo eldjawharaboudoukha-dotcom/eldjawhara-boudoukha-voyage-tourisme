@@ -54,7 +54,7 @@
       </div>
       <div class="badge-row">
         <span><i></i><b data-i18n="b1">دعم على مدار الساعة</b></span>
-        <span><i></i><b data-i18n="b2">أسعار شفافة بلا مفاجآت</b></span>
+        <span><i></i><b data-i18n="b2">استشارة وسعر مخصص مجانًا</b></span>
         <span><i></i><b data-i18n="b3">حجز آمن وسريع</b></span>
       </div>
     </div>
@@ -117,9 +117,13 @@
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="o_eyebrow">عروض حصرية</span>
       <h2><span data-i18n="o_t1">باقات سفر</span> <em data-i18n="o_t2">متكاملة</em></h2>
-      <p class="lead" data-i18n="o_lead">كل ما تحتاجه في باقة واحدة: الطيران، الإقامة، النقل والمرافقة. احجز مقعدك قبل نفاد الأماكن.</p>
+      <p class="lead" data-i18n="o_lead">كل ما تحتاجه في باقة واحدة: الطيران، الإقامة، النقل والمرافقة. تواصل معنا الآن لتعرف سعرك الخاص قبل نفاد الأماكن.</p>
     </div>
     <div class="offer-grid" id="offerGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="pricebar reveal">
+      <div><h3 data-i18n="pb_t">سعر كل رحلة يتحدد حسب موسم السفر وعدد الأشخاص</h3><p data-i18n="pb_p">تواصل معنا الآن وسيعطيك أحد المستشارين أفضل سعر في دقائق، بدون أي التزام.</p></div>
+      <div class="pb-acts"><a class="btn btn-gold" id="pbCall" href="#" data-i18n="pb_call">اتصل بنا الآن</a><a class="btn btn-wa" id="pbWa" href="#" target="_blank" rel="noopener" data-i18n="pb_wa">راسلنا على واتساب</a></div>
+    </div>
   </div>
 </section>
 
@@ -244,7 +248,6 @@
         <div class="field"><label for="b_kids" data-i18n="l_kids">عدد الأطفال (2–11 سنة)</label><input id="b_kids" type="number" min="0" max="30" value="0"></div>
         <div class="field full"><label for="b_date" data-i18n="l_date">تاريخ السفر المفضل</label><input id="b_date" name="travel_date" type="date"></div>
         <div class="field full"><label for="b_msg" data-i18n="l_msg">ملاحظات إضافية</label><textarea id="b_msg" name="message" maxlength="2000"></textarea></div>
-        <div class="estimate" id="estimate" hidden><span data-i18n="est">التكلفة التقديرية</span><b id="estVal"></b></div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field full"><button class="btn btn-gold" type="submit" data-i18n="send_booking">إرسال طلب الحجز</button><p class="note" id="bNote" role="status"></p></div>
       </form>
