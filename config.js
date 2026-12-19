@@ -11,7 +11,7 @@ window.SITE = {
   ADDRESS_FR: "Algérie – Adresse complète de l'agence",
   HOURS_AR: "السبت – الخميس: 09:00 – 18:00",
   HOURS_FR: "Samedi – Jeudi : 09h00 – 18h00",
-  FACEBOOK: "#",
+  FACEBOOK: "https://web.facebook.com/profile.php?id=61595866545329",
   INSTAGRAM: "#",
   TIKTOK: "#"
 };
