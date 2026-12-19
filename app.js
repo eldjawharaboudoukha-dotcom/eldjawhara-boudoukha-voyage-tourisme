@@ -257,6 +257,7 @@
   $("#pbCall").href = "tel:" + C.PHONE.replace(/\s/g, "");
   const ml = $("#cMail"); ml.href = "mailto:" + C.EMAIL; $("b", ml).textContent = C.EMAIL;
   $("#sFb").href = C.FACEBOOK; $("#sIg").href = C.INSTAGRAM; $("#sTk").href = C.TIKTOK;
+  [["#sFb", C.FACEBOOK], ["#sIg", C.INSTAGRAM], ["#sTk", C.TIKTOK]].forEach(([s, u]) => { $(s).hidden = !u || u === "#"; });
   $("#yr").textContent = new Date().getFullYear();
 
   /* ---------- Reveal + counters ---------- */
