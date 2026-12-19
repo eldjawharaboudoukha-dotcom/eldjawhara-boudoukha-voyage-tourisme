@@ -7,8 +7,8 @@ window.SITE = {
   PHONE: "0549 62 62 39",
   WHATSAPP: "213549626239", // بصيغة دولية بدون + أو مسافات
   EMAIL: "contact@joharat-boudoukha.dz",
-  ADDRESS_AR: "الجزائر – العنوان الكامل للوكالة",
-  ADDRESS_FR: "Algérie – Adresse complète de l'agence",
+  ADDRESS_AR: "العلمة – ولاية سطيف، الجزائر",
+  ADDRESS_FR: "El Eulma – Wilaya de Sétif, Algérie",
   HOURS_AR: "السبت – الخميس: 09:00 – 18:00",
   HOURS_FR: "Samedi – Jeudi : 09h00 – 18h00",
   FACEBOOK: "https://web.facebook.com/profile.php?id=61595866545329",
