@@ -47,6 +47,13 @@
     sv1: "Omra et Hajj", sv2: "Billets d'avion", sv3: "Réservation d'hôtels", sv4: "Visas et assurances",
     copy: "El Djawhara Boudoukha Voyage Tourisme. Tous droits réservés.", adminLink: "Espace admin"
   };
+  Object.assign(FR, {
+    nav_al: "Algérie", al_eyebrow: "Tourisme intérieur", al_t1: "Découvrez la beauté de", al_t2: "l'Algérie",
+    al_lead: "Des dunes dorées du Sahara aux oasis et cascades, des ruines romaines aux vieilles villes et ports — notre pays est un trésor à découvrir. Nous organisons pour vous des circuits en Algérie pour tous les goûts.",
+    al_c1: "Sahara et dunes", al_c2: "Oasis et cascades", al_c3: "Vestiges romains", al_c4: "Vieilles villes et ports", al_cta: "Demander votre programme",
+    g_eyebrow: "Album des destinations", g_t1: "Des moments qui vous attendent", g_t2: "à travers le monde",
+    g1: "Masjid al-Haram – La Mecque", g2: "Pyramides d'Égypte au coucher du soleil", g3: "Désert algérien – Hoggar", g4: "Sphinx et pyramides de Gizeh"
+  });
   const UI = {
     ar: { from: "ابتداءً من", priceAsk: "اعرف السعر", priceOnReq: "السعر عند الاتصال", priceHint: "اتصل بنا واحصل على أفضل سعر لك", askPrice: "اطلب السعر", waPrice: "مرحبًا، أودّ معرفة سعر: ", special: "عرض خاص", day: "يوم", days: "أيام", book: "احجز الآن", cur: "دج", left: "تبقى {n} يوم للانطلاق", soon: "ينطلق قريبًا", ask: "على الطلب", discover: "اكتشف", offDiscount: "خصم", noOffers: "لا توجد عروض حالياً، تواصل معنا لعرض مخصص.", noDest: "لا توجد وجهات في هذا التصنيف.", loadErr: "تعذّر تحميل البيانات. حاول مرة أخرى لاحقًا.", sending: "جارٍ الإرسال…", okBooking: "✓ تم استلام طلبك! سنتواصل معك قريبًا لتزويدك بسعرك الخاص.", okMsg: "✓ تم إرسال رسالتك. شكرًا لتواصلك!", errReq: "يرجى تعبئة الحقول المطلوبة.", errPhone: "رقم الهاتف غير صالح.", errEmail: "البريد الإلكتروني غير صالح.", errSend: "حدث خطأ أثناء الإرسال. حاول مجددًا أو راسلنا عبر واتساب.", wait: "يرجى الانتظار قليلاً قبل إرسال طلب جديد.", cats: { religious: "حج وعمرة", international: "دولية", domestic: "الجزائر" }, waHello: "مرحبًا، أودّ الاستفسار عن رحلاتكم.", pick: "أرغب في معرفة سعر الرحلة إلى: ", askVisa: "أرغب في الاستفسار عن خدمة: ", adults: "بالغين", kids: "أطفال" },
     fr: { from: "À partir de", priceAsk: "Demander le prix", priceOnReq: "Prix sur demande", priceHint: "Appelez-nous pour obtenir votre meilleur prix", askPrice: "Demander le prix", waPrice: "Bonjour, je souhaite connaître le prix de : ", special: "Offre spéciale", day: "jour", days: "jours", book: "Réserver", cur: "DA", left: "Départ dans {n} jours", soon: "Départ imminent", ask: "Sur demande", discover: "Découvrir", offDiscount: "Remise", noOffers: "Aucune offre pour le moment, contactez-nous pour une offre sur mesure.", noDest: "Aucune destination dans cette catégorie.", loadErr: "Impossible de charger les données. Réessayez plus tard.", sending: "Envoi en cours…", okBooking: "✓ Demande reçue ! Nous vous contacterons très vite avec votre prix personnalisé.", okMsg: "✓ Message envoyé. Merci de nous avoir contactés !", errReq: "Veuillez remplir les champs obligatoires.", errPhone: "Numéro de téléphone invalide.", errEmail: "Adresse e-mail invalide.", errSend: "Erreur lors de l'envoi. Réessayez ou écrivez-nous sur WhatsApp.", wait: "Veuillez patienter avant d'envoyer une nouvelle demande.", cats: { religious: "Hajj & Omra", international: "International", domestic: "Algérie" }, waHello: "Bonjour, je souhaite des informations sur vos voyages.", pick: "Je souhaite connaître le prix du voyage vers : ", askVisa: "Je souhaite me renseigner sur le service : ", adults: "adultes", kids: "enfants" }
@@ -73,6 +80,7 @@
     $("#cHours").textContent = lang === "ar" ? C.HOURS_AR : C.HOURS_FR;
     $("#pbWa").href = `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(t().waHello)}`;
     $("#waBtn").href = `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(t().waHello)}`;
+    $$("[data-wa]").forEach((x) => { x.href = `https://wa.me/${C.WHATSAPP}?text=${encodeURIComponent(t().waHello)}`; x.target = "_blank"; x.rel = "noopener"; });
     renderDest(); renderOffers(); renderTests(); fillOfferSelect(); updateEstimate();
   }
 
@@ -181,6 +189,9 @@
     const v = lang === "fr" ? b.dataset.visaFr : b.dataset.visa;
     pickedDest = v; $("#b_offer").value = ""; $("#b_msg").value = t().askVisa + v; updateEstimate(); openBooking();
   }));
+  $$("#gallery figure").forEach((f) => f.addEventListener("click", () => { const lb = $("#lb"); lb.querySelector("img").src = f.querySelector("img").src; lb.hidden = false; }));
+  $("#lb").addEventListener("click", () => { $("#lb").hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#lb").hidden = true; });
   const destClick = (e) => {
     const c = e.target.closest(".dest"); if (!c || (e.type === "keydown" && e.key !== "Enter")) return;
     pickedDest = c.dataset.name; $("#b_offer").value = ""; $("#b_msg").value = t().pick + pickedDest; updateEstimate(); openBooking();
