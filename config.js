@@ -9,8 +9,8 @@ window.SITE = {
   EMAIL: "contact@joharat-boudoukha.dz",
   ADDRESS_AR: "العلمة – ولاية سطيف، الجزائر",
   ADDRESS_FR: "El Eulma – Wilaya de Sétif, Algérie",
-  HOURS_AR: "السبت – الخميس: 09:00 – 18:00",
-  HOURS_FR: "Samedi – Jeudi : 09h00 – 18h00",
+  HOURS_AR: "من 8:00 صباحًا إلى 7:00 مساءً",
+  HOURS_FR: "De 8h00 à 19h00",
   FACEBOOK: "https://web.facebook.com/profile.php?id=61595866545329",
   INSTAGRAM: "#",
   TIKTOK: "#"
