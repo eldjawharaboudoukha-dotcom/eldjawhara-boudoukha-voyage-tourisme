@@ -6,7 +6,7 @@ window.SITE = {
   // ⚠️ بيانات تجريبية — استبدلها ببيانات الوكالة الحقيقية
   PHONE: "0549 62 62 39",
   WHATSAPP: "213549626239", // بصيغة دولية بدون + أو مسافات
-  EMAIL: "contact@joharat-boudoukha.dz",
+  EMAIL: "aldjawharaboudoukha@gmail.com",
   ADDRESS_AR: "العلمة – ولاية سطيف، الجزائر",
   ADDRESS_FR: "El Eulma – Wilaya de Sétif, Algérie",
   HOURS_AR: "من 8:00 صباحًا إلى 7:00 مساءً",
