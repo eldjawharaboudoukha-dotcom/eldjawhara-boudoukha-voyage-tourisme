@@ -48,6 +48,7 @@
     copy: "El Djawhara Boudoukha Voyage Tourisme. Tous droits réservés.", adminLink: "Espace admin"
   };
   Object.assign(FR, {
+    c_map: "📍 Ouvrir dans Google Maps",
     nav_al: "Algérie", al_eyebrow: "Tourisme intérieur", al_t1: "Découvrez la beauté de", al_t2: "l'Algérie",
     al_lead: "Des dunes dorées du Sahara aux oasis et cascades, des ruines romaines aux vieilles villes et ports — notre pays est un trésor à découvrir. Nous organisons pour vous des circuits en Algérie pour tous les goûts.",
     al_c1: "Sahara et dunes", al_c2: "Oasis et cascades", al_c3: "Vestiges romains", al_c4: "Vieilles villes et ports", al_cta: "Demander votre programme",
