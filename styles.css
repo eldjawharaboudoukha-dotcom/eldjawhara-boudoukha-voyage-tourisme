@@ -267,3 +267,4 @@ a[hidden]{display:none!important}
 .hero-photo{aspect-ratio:1/1;max-width:520px;margin-inline:auto;background:#fff}.hero-photo img{object-fit:contain}
 @media(max-width:900px){.hero-photo{max-width:420px}}
 .cinfo,.contact-grid>*{min-width:0}.crow{overflow-wrap:anywhere}.maplink{max-width:100%;white-space:normal;text-align:center}
+.gal{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}
