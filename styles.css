@@ -264,3 +264,6 @@ footer{padding:60px 0 30px;background:var(--navy);color:#fff}
 @media(max-width:900px){.al-grid{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}}
 .mapbox{margin-top:14px;border-radius:16px;overflow:hidden;border:1px solid #dfe6f5;aspect-ratio:16/9}.mapbox iframe{width:100%;height:100%;border:0;display:block}.maplink{margin-top:12px}
 a[hidden]{display:none!important}
+.hero-photo{aspect-ratio:1/1;max-width:520px;margin-inline:auto;background:#fff}.hero-photo img{object-fit:contain}
+@media(max-width:900px){.hero-photo{max-width:420px}}
+.cinfo,.contact-grid>*{min-width:0}.crow{overflow-wrap:anywhere}.maplink{max-width:100%;white-space:normal;text-align:center}
